@@ -1,51 +1,282 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ProjectDocs • Home</title>
+  <title>ProjectDocs • Studio</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="app-shell">
-    <aside class="sidebar" id="sidebar">
-      <div class="sidebar-header">
-        <span class="logo">📁 ProjectDocs</span>
-        <button class="theme-toggle-switch" id="theme-toggle" title="Toggle dark/light mode" aria-label="Toggle theme">
-  <span class="toggle-track">
-    <span class="toggle-thumb">
-      <span class="toggle-sun">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="6" fill="#FFD600"/><g stroke="#FFD600" stroke-width="2"><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/><line x1="4.22" y1="4.22" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.78" y2="19.78"/><line x1="4.22" y1="19.78" x2="6.34" y2="17.66"/><line x1="17.66" y1="6.34" x2="19.78" y2="4.22"/></g></svg>
-      </span>
-      <span class="toggle-moon">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="15" cy="12" r="6" fill="#8a99b3"/><path d="M21 12.79A9 9 0 1111.21 3a7 7 0 109.79 9.79z" fill="#6c7ba0"/></svg>
-      </span>
-    </span>
-  </span>
-</button>
+  <div class="app-shell" id="app-shell">
+    <div class="sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
 
-      </div>
-      <div class="folders-section">
-        <div class="folders-header">
-          <span>Folders</span>
-          <button id="add-folder" title="Add folder">＋</button>
+    <aside class="sidebar" id="sidebar" aria-label="Workspace navigation">
+      <div class="sidebar-top">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="16" y1="13" x2="8" y2="13"/>
+              <line x1="16" y1="17" x2="8" y2="17"/>
+              <polyline points="10 9 9 9 8 9"/>
+            </svg>
+          </span>
+          <span class="brand-name">ProjectDocs</span>
         </div>
-        <ul id="folders-list"></ul>
-        <div class="sidebar-warning" id="sidebar-warning">
-          <strong>Notice:</strong> All folders and docs are stored only on <u>this device</u> (localStorage).<br>
-          <span class="sidebar-warning-detail">Clearing browser data/history will <u>erase</u> all folders and docs.</span>
+        <div class="sidebar-top-actions">
+          <button type="button" class="icon-btn" id="theme-toggle" title="Toggle theme" aria-label="Toggle dark or light theme">
+            <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"/>
+              <line x1="12" y1="1" x2="12" y2="3"/>
+              <line x1="12" y1="21" x2="12" y2="23"/>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+              <line x1="1" y1="12" x2="3" y2="12"/>
+              <line x1="21" y1="12" x2="23" y2="12"/>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+            </svg>
+            <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+          </button>
+          <button type="button" class="icon-btn mobile-only" id="sidebar-close-btn" title="Close sidebar" aria-label="Close sidebar">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"/>
+              <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="sidebar-search">
+        <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"/>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input type="search" id="search-input" class="search-input" placeholder="Search docs &amp; folders..." aria-label="Search documents and folders" autocomplete="off">
+        <button type="button" id="search-clear-btn" class="search-clear-btn" title="Clear search" aria-label="Clear search" hidden>&times;</button>
+        <kbd class="kbd-hint" id="search-kbd-hint">Ctrl K</kbd>
+      </div>
+
+      <div class="sidebar-scroll">
+        <div class="smart-views" role="group" aria-label="Views">
+          <button type="button" class="smart-view-btn" id="view-all-btn">
+            <span class="smart-view-left">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7" rx="1"/>
+                <rect x="14" y="3" width="7" height="7" rx="1"/>
+                <rect x="14" y="14" width="7" height="7" rx="1"/>
+                <rect x="3" y="14" width="7" height="7" rx="1"/>
+              </svg>
+              <span>All Docs</span>
+            </span>
+            <span class="count-pill" id="count-all">0</span>
+          </button>
+          <button type="button" class="smart-view-btn" id="view-pinned-btn">
+            <span class="smart-view-left">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+              </svg>
+              <span>Pinned</span>
+            </span>
+            <span class="count-pill" id="count-pinned">0</span>
+          </button>
+        </div>
+
+        <section class="sidebar-section folders-section" aria-label="Folders">
+          <div class="section-header">
+            <span class="section-title">Folders</span>
+            <button type="button" class="section-add-btn" id="add-folder-btn" title="New folder">
+              <span>+ Folder</span>
+            </button>
+          </div>
+          <ul id="folders-list" class="folders-list"></ul>
+        </section>
+
+        <section class="sidebar-section docs-section" aria-label="Documents">
+          <div class="section-header">
+            <span class="section-title" id="docs-section-title">Documents</span>
+            <button type="button" class="section-add-btn primary-tint" id="add-doc-btn" title="New document">
+              <span>+ New Doc</span>
+            </button>
+          </div>
+          <ul id="docs-list" class="docs-list"></ul>
+          <div id="sidebar-docs-empty" class="sidebar-docs-empty" hidden>No documents here yet.</div>
+        </section>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="backup-actions">
+          <button type="button" class="footer-btn" id="export-workspace-btn" title="Export workspace backup as JSON">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span>Export JSON</span>
+          </button>
+          <button type="button" class="footer-btn" id="import-btn" title="Import JSON backup or Markdown/Text note">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="17 8 12 3 7 8"/>
+              <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+            <span>Import</span>
+          </button>
+          <input type="file" id="import-file-input" accept=".json,.md,.markdown,.txt" hidden>
+        </div>
+        <div class="storage-badge" title="Your folders and documents are saved locally in browser storage (localStorage). Export JSON backups anytime.">
+          <span class="storage-dot" aria-hidden="true"></span>
+          <span>Browser-local storage &middot; Offline ready</span>
         </div>
       </div>
     </aside>
-    <main class="main-pane">
-      <header class="main-header">
-        <span id="current-folder-name" class="main-title">Select a folder</span>
-        <button id="add-doc" title="Add document">＋ New Doc</button>
+
+    <main class="workspace" id="workspace">
+      <header class="workspace-header">
+        <div class="header-left">
+          <button type="button" class="icon-btn" id="sidebar-toggle-btn" title="Toggle sidebar" aria-label="Toggle sidebar">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2"/>
+              <line x1="9" y1="3" x2="9" y2="21"/>
+            </svg>
+          </button>
+
+          <div class="mobile-quick-actions">
+            <button type="button" class="chip-btn primary" id="mobile-add-doc-btn" title="New document">+ New Doc</button>
+            <button type="button" class="chip-btn" id="mobile-add-folder-btn" title="New folder">+ Folder</button>
+          </div>
+
+          <button type="button" class="folder-badge" id="workspace-folder-badge" title="Active folder" hidden>
+            <span class="folder-badge-dot" id="workspace-folder-dot"></span>
+            <span class="folder-badge-name" id="workspace-folder-name">Folder</span>
+          </button>
+        </div>
+
+        <div class="doc-header-controls" id="doc-header-controls" hidden>
+          <div class="mode-switcher" role="tablist" aria-label="Editor view mode">
+            <button type="button" class="mode-btn" id="mode-write-btn" data-mode="write" role="tab">Write</button>
+            <button type="button" class="mode-btn active" id="mode-split-btn" data-mode="split" role="tab">Split</button>
+            <button type="button" class="mode-btn" id="mode-preview-btn" data-mode="preview" role="tab">Preview</button>
+          </div>
+
+          <div class="header-actions-group">
+            <button type="button" class="icon-btn" id="doc-pin-btn" title="Pin document" aria-label="Pin document">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+              </svg>
+            </button>
+            <button type="button" class="icon-btn" id="doc-color-btn" title="Document accent color" aria-label="Set document accent color">
+              <span class="color-dot-preview" id="doc-color-preview"></span>
+            </button>
+            <button type="button" class="chip-btn" id="download-md-btn" title="Download as Markdown (.md)">.md</button>
+            <button type="button" class="chip-btn" id="download-html-btn" title="Download as HTML (.html)">.html</button>
+            <button type="button" class="icon-btn danger" id="doc-delete-btn" title="Delete document" aria-label="Delete document">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="3 6 5 6 21 6"/>
+                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+              </svg>
+            </button>
+          </div>
+        </div>
       </header>
-      <ul id="docs-list" class="docs-list"></ul>
-      <div id="empty-state" class="empty-state">Select or create a folder to get started.</div>
+
+      <div id="workspace-empty" class="workspace-empty" hidden>
+        <div class="empty-card">
+          <div class="empty-icon" aria-hidden="true">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="12" y1="18" x2="12" y2="12"/>
+              <line x1="9" y1="15" x2="15" y2="15"/>
+            </svg>
+          </div>
+          <h2>No document selected</h2>
+          <p>Select a document from the sidebar, create a new note, or press <kbd>Ctrl+K</kbd> / <kbd>/</kbd> to search.</p>
+          <div class="empty-actions">
+            <button type="button" class="btn btn-primary" id="empty-new-doc-btn">+ New Document</button>
+            <button type="button" class="btn btn-secondary" id="empty-new-folder-btn">+ New Folder</button>
+          </div>
+        </div>
+      </div>
+
+      <section id="doc-workspace" class="doc-workspace" hidden>
+        <div class="doc-title-bar">
+          <span class="doc-accent-dot" id="doc-accent-dot" hidden></span>
+          <input type="text" id="doc-title-input" class="doc-title-input" placeholder="Untitled document" aria-label="Document title">
+        </div>
+
+        <div id="md-toolbar" class="md-toolbar" role="toolbar" aria-label="Markdown formatting">
+          <button type="button" class="tb-btn" data-action="h1" title="Heading 1">H1</button>
+          <button type="button" class="tb-btn" data-action="h2" title="Heading 2">H2</button>
+          <span class="tb-sep" aria-hidden="true"></span>
+          <button type="button" class="tb-btn" data-action="bold" title="Bold (Ctrl+B)"><strong>B</strong></button>
+          <button type="button" class="tb-btn" data-action="italic" title="Italic (Ctrl+I)"><em>I</em></button>
+          <button type="button" class="tb-btn tb-mono" data-action="code" title="Inline code">&lt;/&gt;</button>
+          <span class="tb-sep" aria-hidden="true"></span>
+          <button type="button" class="tb-btn" data-action="quote" title="Blockquote">Quote</button>
+          <button type="button" class="tb-btn" data-action="ul" title="Bullet list">List</button>
+          <button type="button" class="tb-btn" data-action="task" title="Task checkbox">[ ] Task</button>
+          <button type="button" class="tb-btn" data-action="link" title="Link">Link</button>
+          <button type="button" class="tb-btn" data-action="hr" title="Horizontal rule">Rule</button>
+        </div>
+
+        <div id="editor-panes" class="editor-panes" data-mode="split">
+          <div class="pane pane-write" id="pane-write">
+            <textarea id="doc-editor" class="doc-editor" placeholder="Start writing in Markdown...&#10;&#10;# Heading&#10;- [ ] Interactive task&#10;**Bold**, *italic*, `inline code`, or ```code blocks```" spellcheck="true"></textarea>
+          </div>
+          <div class="pane pane-preview" id="pane-preview">
+            <article id="doc-preview" class="markdown-body"></article>
+          </div>
+        </div>
+
+        <footer class="workspace-footer" id="workspace-footer">
+          <div class="footer-stats">
+            <span id="stat-words">0 words</span>
+            <span class="stat-dot">&middot;</span>
+            <span id="stat-chars">0 chars</span>
+            <span class="stat-dot">&middot;</span>
+            <span id="stat-readtime">&lt; 1 min read</span>
+          </div>
+          <div class="save-status" id="save-status">
+            <span class="save-dot" aria-hidden="true"></span>
+            <span id="save-status-text">Auto-saved</span>
+          </div>
+        </footer>
+      </section>
     </main>
   </div>
+
+  <!-- Inline Modal -->
+  <div class="modal-overlay" id="modal-overlay" hidden>
+    <div class="modal-dialog" id="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <h3 class="modal-title" id="modal-title">Modal</h3>
+      <p class="modal-message" id="modal-message" hidden></p>
+      <form id="modal-form" novalidate>
+        <div class="modal-field" id="modal-input-wrap" hidden>
+          <input type="text" id="modal-input" class="modal-input" autocomplete="off">
+        </div>
+        <div class="modal-field" id="modal-color-wrap" hidden>
+          <div class="modal-color-label">
+            <span>Accent color</span>
+            <button type="button" class="link-btn" id="modal-color-reset">Clear</button>
+          </div>
+          <div class="modal-swatches" id="modal-swatches"></div>
+        </div>
+        <div class="modal-actions" id="modal-actions">
+          <button type="button" class="btn btn-secondary" id="modal-cancel-btn">Cancel</button>
+          <button type="button" class="btn btn-secondary" id="modal-alt-btn" hidden>Alt</button>
+          <button type="submit" class="btn btn-primary" id="modal-confirm-btn">Confirm</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
   <script src="main.js"></script>
 </body>
 </html>
